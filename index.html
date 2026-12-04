@@ -547,7 +547,7 @@ document.documentElement.classList.add('js');
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('visivel'); io.unobserve(e.target); }
     });
-  },{threshold:0.12});
+  },{threshold:0.05, rootMargin:'0px 0px 60px 0px'});
   itens.forEach(function(el){ io.observe(el); });
 })();
 </script>
