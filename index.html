@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SatoTech | Presença online pra lojas brasileiras no Japão</title>
+<meta name="description" content="Site, perfil no Google e catálogo no WhatsApp pra lojas e prestadores brasileiros no Japão. Preço aberto: ¥29.800 no primeiro ano pros 10 primeiros clientes.">
+<link rel="icon" type="image/png" href="assets/logo-claro-kit.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: oklch(0.975 0.008 145);
+  --surface: oklch(1 0 0);
+  --ink: oklch(0.235 0.03 160);
+  --ink-soft: oklch(0.42 0.025 160);
+  --green: oklch(0.63 0.17 152);
+  --green-dark: oklch(0.45 0.115 155);
+  --green-deep: oklch(0.32 0.075 158);
+  --green-tint: oklch(0.945 0.035 150);
+  --line: oklch(0.885 0.02 150);
+  --radius: 16px;
+  --radius-pill: 999px;
+  --wrap: 1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--green-dark)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-0.01em}
+h2{font-size:clamp(1.55rem,3.4vw,2.3rem);font-weight:800;margin-bottom:10px}
+.section{padding:72px 0}
+.section-head{max-width:640px;margin-bottom:36px}
+.section-head p{color:var(--ink-soft);font-size:1.05rem}
+
+/* Barra de confiança */
+.topbar{
+  background:var(--green-deep);
+  color:oklch(0.96 0.02 150);
+  font-size:0.86rem;
+}
+.topbar .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:9px;padding-bottom:9px;flex-wrap:wrap;
+}
+.topbar .selo{
+  background:var(--green);
+  color:oklch(0.99 0.01 150);
+  font-weight:700;
+  padding:3px 12px;
+  border-radius:var(--radius-pill);
+  white-space:nowrap;
+}
+
+/* Cabeçalho */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:oklch(0.975 0.008 145 / 0.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+header.site .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:12px;padding-bottom:12px;
+}
+header.site .logo img{height:40px;width:auto}
+nav.main{display:flex;gap:22px}
+nav.main a{
+  color:var(--ink);text-decoration:none;font-weight:600;font-size:0.95rem;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:0% 2px;background-repeat:no-repeat;background-position:left bottom;
+  transition:background-size .25s ease;
+  padding-bottom:2px;
+}
+nav.main a:hover{background-size:100% 2px}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:700;
+  padding:13px 24px;border-radius:var(--radius-pill);
+  transition:transform .15s ease, background .15s ease;
+  min-height:48px;
+}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible, a:focus-visible, summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn-wa{background:var(--green);color:oklch(0.99 0.01 150)}
+.btn-wa:hover{background:var(--green-dark);transform:translateY(-1px)}
+.btn-ghost{border:2px solid var(--green-dark);color:var(--green-dark);background:transparent}
+.btn-ghost:hover{background:var(--green-tint)}
+.btn-small{padding:9px 18px;min-height:42px;font-size:0.92rem}
+
+/* Hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:44px;align-items:center;
+}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-bottom:16px}
+.hero h1 .hl{color:var(--green-dark)}
+.hero .sub{font-size:1.13rem;color:var(--ink-soft);margin-bottom:28px;max-width:34rem}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .mini{margin-top:16px;font-size:0.9rem;color:var(--ink-soft)}
+.price-card{
+  background:var(--surface);
+  border:2px solid var(--green-dark);
+  border-radius:var(--radius);
+  padding:28px 26px;
+}
+.price-card .tag{
+  display:inline-block;background:var(--green-tint);color:var(--green-dark);
+  font-weight:700;font-size:0.82rem;padding:4px 12px;border-radius:var(--radius-pill);
+  margin-bottom:14px;
+}
+.price-card .valor{font-size:clamp(2.6rem,5vw,3.4rem);font-weight:800;color:var(--green-deep);line-height:1}
+.price-card .valor small{font-size:1.05rem;font-weight:600;color:var(--ink-soft)}
+.price-card .equiv{font-weight:700;color:var(--green-dark);margin:8px 0 16px;font-size:1.05rem}
+.price-card ul{list-style:none;margin-bottom:18px}
+.price-card li{padding:7px 0;border-top:1px solid var(--line);font-size:0.97rem}
+.price-card li:first-child{border-top:none}
+.price-card .renova{font-size:0.92rem;color:var(--ink-soft)}
+.price-card .renova strong{color:var(--ink)}
+
+/* Serviços */
+.serv-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+.serv{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 22px 20px;
+  transition:transform .15s ease;
+}
+.serv:hover{transform:translateY(-2px)}
+.serv .num{
+  font-size:0.8rem;font-weight:800;color:var(--green);
+  letter-spacing:0.08em;margin-bottom:8px;
+}
+.serv h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.serv p{color:var(--ink-soft);font-size:0.96rem}
+
+/* Pra quem é */
+.quem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quem{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;
+  transition:transform .15s ease;
+}
+.quem:hover{transform:translateY(-2px)}
+.quem h3{font-size:1.15rem;font-weight:700;margin-bottom:14px}
+.quem ul{list-style:none}
+.quem li{
+  padding:8px 0 8px 28px;position:relative;font-size:0.96rem;color:var(--ink-soft);
+  border-top:1px solid var(--line);
+}
+.quem li:first-child{border-top:none}
+.quem li::before{
+  content:"";position:absolute;left:2px;top:13px;width:14px;height:8px;
+  border-left:3px solid var(--green);border-bottom:3px solid var(--green);
+  transform:rotate(-45deg);
+}
+
+/* Como funciona */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.passo{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 20px;
+}
+.passo .n{
+  width:38px;height:38px;border-radius:var(--radius-pill);
+  background:var(--green-tint);color:var(--green-dark);
+  font-weight:800;display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;font-size:1.05rem;
+}
+.passo h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.passo p{color:var(--ink-soft);font-size:0.93rem}
+.passo.destaque{border:2px solid var(--green-dark);background:var(--green-tint)}
+.passo.destaque .n{background:var(--green);color:oklch(0.99 0.01 150)}
+.passo .selo-dif{
+  display:inline-block;margin-top:12px;background:var(--green-dark);color:oklch(0.99 0.01 150);
+  font-size:0.78rem;font-weight:700;padding:3px 10px;border-radius:var(--radius-pill);
+}
+
+/* Depoimentos */
+.depo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.depo{
+  background:var(--surface);border:1px dashed var(--green-dark);border-radius:var(--radius);
+  padding:24px 22px;position:relative;
+}
+.depo .exemplo{
+  position:absolute;top:-11px;left:18px;
+  background:var(--green-dark);color:oklch(0.99 0.01 150);
+  font-size:0.72rem;font-weight:800;letter-spacing:0.08em;
+  padding:3px 10px;border-radius:var(--radius-pill);
+}
+.depo p{font-size:1rem;margin-bottom:14px}
+.depo .quem-fala{font-size:0.88rem;color:var(--ink-soft);font-weight:600}
+.depo-nota{margin-top:18px;font-size:0.9rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq-list{max-width:760px}
+details{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:12px;padding:0 22px;
+}
+summary{
+  cursor:pointer;font-weight:700;font-size:1.02rem;
+  padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--green-dark);font-weight:800;line-height:1}
+details[open ] summary::after{content:"–"}
+details .resp{padding:0 0 18px;color:var(--ink-soft);max-width:38rem}
+
+/* Fecho */
+.fecho{
+  background:var(--green-deep);color:oklch(0.96 0.02 150);
+  border-radius:var(--radius);
+  padding:52px 40px;text-align:center;
+}
+.fecho h2{color:oklch(0.99 0.01 150);margin-bottom:12px}
+.fecho p{max-width:32rem;margin:0 auto 28px;color:oklch(0.9 0.03 150)}
+.fecho .nota-amostra{margin-top:18px;font-size:0.85rem;color:oklch(0.82 0.04 150)}
+
+/* Rodapé */
+footer.site{padding:36px 0 44px}
+footer.site .wrap{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;
+}
+footer.site .logo img{height:34px;width:auto;margin-bottom:10px}
+footer.site p{font-size:0.9rem;color:var(--ink-soft);max-width:26rem}
+footer.site .amostra-tag{font-size:0.85rem;color:var(--ink-soft)}
+
+/* Reveal leve */
+html.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+html.js .reveal.visivel{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .passos{grid-template-columns:repeat(2,1fr)}
+  .quem-grid,.depo-grid{grid-template-columns:1fr}
+  nav.main{display:none}
+}
+@media (max-width:560px){
+  .section{padding:52px 0}
+  .serv-grid{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr}
+  .fecho{padding:40px 22px}
+  .topbar .wrap{justify-content:center;text-align:center}
+  header.site .logo img{height:34px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Sites e presença online pra lojas e prestadores no Japão</span>
+    <span class="selo">Preço aberto, sem proposta escondida</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="SatoTech, início">
+      <img src="assets/logo-claro-kit.png" alt="SatoTech">
+    </a>
+    <nav class="main" aria-label="Seções da página">
+      <a href="#servicos">Serviços</a>
+      <a href="#pra-quem">Pra quem é</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <a class="btn btn-wa btn-small" href="#contato">Chamar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Presença online pra <span class="hl">lojas brasileiras</span> no Japão</h1>
+        <p class="sub">Site próprio, perfil no Google organizado e catálogo no WhatsApp. Você vê uma amostra pronta, com os dados reais da sua loja, antes de fechar qualquer coisa.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="#contato">Pedir minha amostra no WhatsApp</a>
+          <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="mini">Sem fidelidade escondida e sem taxa surpresa. O preço é o que está aqui do lado.</p>
+      </div>
+      <aside class="price-card" aria-label="Preço da condição de fundadores">
+        <span class="tag">Fundadores: pros 10 primeiros clientes</span>
+        <p class="valor">¥29.800<small> no 1º ano</small></p>
+        <p class="equiv">Sai por ≈ ¥2.480 por mês</p>
+        <ul>
+          <li>Página da sua loja, feita pra gerar contato</li>
+          <li>Domínio e hospedagem inclusos por 1 ano</li>
+          <li>Perfil no Google organizado</li>
+          <li>Alterações de conteúdo inclusas</li>
+        </ul>
+        <p class="renova">Renovação: <strong>¥19.800 por ano</strong> (≈ ¥1.650 por mês). Pagamento único anual, por depósito bancário.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>O que a SatoTech faz pela sua loja</h2>
+        <p>Serviço nomeado, com entrega clara. Nada de pacote vago.</p>
+      </div>
+      <div class="serv-grid">
+        <article class="serv reveal">
+          <p class="num">01</p>
+          <h3>Criação de site</h3>
+          <p>Site rápido em português, japonês e inglês, feito pra transformar visita em contato no WhatsApp.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">02</p>
+          <h3>Presença no Google</h3>
+          <p>Perfil da empresa completo, avaliações respondidas e links de reserva apontando pro lugar certo.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">03</p>
+          <h3>Catálogo no WhatsApp</h3>
+          <p>Produtos com foto, preço e descrição dentro do WhatsApp. O cliente monta o pedido e manda o carrinho pronto.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">04</p>
+          <h3>Anúncio pra quem tá perto</h3>
+          <p>Campanha com raio em volta da loja, pra aparecer no celular de quem mora e trabalha perto de você.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">05</p>
+          <h3>SEO em português e japonês</h3>
+          <p>Sua loja encontrada por quem procura no Google, nos dois idiomas.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">06</p>
+          <h3>Manutenção mensal com relatório</h3>
+          <p>Conteúdo atualizado e um relatório simples no fim do mês: visitas, pedidos e mensagens.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">07</p>
+          <h3>Segurança e monitoramento do site</h3>
+          <p>Backup automático, proteção contra invasão e monitoramento pra você saber se o site sair do ar.</p>
+        </article>
+        <article class="serv reveal">
+          <p class="num">08</p>
+          <h3>E-mail profissional com seu domínio</h3>
+          <p>Endereço com o nome da sua loja, no lugar do e-mail gratuito. Passa mais confiança pro cliente.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRA QUEM É -->
+  <section class="section" id="pra-quem" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Pra quem é</h2>
+        <p>Se você se reconhece num dos três, a amostra é pra você.</p>
+      </div>
+      <div class="quem-grid">
+        <article class="quem reveal">
+          <h3>Prestador de serviço</h3>
+          <ul>
+            <li>Atende e agenda pelo WhatsApp</li>
+            <li>Precisa aparecer no Google da sua cidade</li>
+            <li>Quer parar de depender só de indicação</li>
+          </ul>
+        </article>
+        <article class="quem reveal">
+          <h3>Loja e comércio</h3>
+          <ul>
+            <li>Vende no balcão, por encomenda ou delivery</li>
+            <li>Quer catálogo com preço dentro do WhatsApp</li>
+            <li>Precisa de pedido organizado, sem bagunça no chat</li>
+          </ul>
+        </article>
+        <article class="quem reveal">
+          <h3>Quem quer vender pro público japonês</h3>
+          <ul>
+            <li>Site também em japonês, não só em português</li>
+            <li>Perfil no Google completo nos dois idiomas</li>
+            <li>Anúncio segmentado por cidade e bairro</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Como funciona</h2>
+        <p>Quatro passos. O segundo é o que muda tudo.</p>
+      </div>
+      <div class="passos">
+        <article class="passo reveal">
+          <p class="n">1</p>
+          <h3>Conversa rápida</h3>
+          <p>Você conta como sua loja funciona hoje e o que quer vender mais. Sem compromisso.</p>
+        </article>
+        <article class="passo destaque reveal">
+          <p class="n">2</p>
+          <h3>Amostra pronta antes de fechar</h3>
+          <p>Montamos uma amostra com nome, fotos e dados reais da sua loja. Você vê o resultado antes de pagar qualquer coisa.</p>
+          <span class="selo-dif">O diferencial da SatoTech</span>
+        </article>
+        <article class="passo reveal">
+          <p class="n">3</p>
+          <h3>Ajustes com você</h3>
+          <p>Você pede as mudanças e a gente ajusta até ficar do seu jeito.</p>
+        </article>
+        <article class="passo reveal">
+          <p class="n">4</p>
+          <h3>No ar, com suporte</h3>
+          <p>Site publicado, alterações de conteúdo inclusas e relatório simples todo mês.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS (EXEMPLO) -->
+  <section class="section" id="depoimentos" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Quem contratou, conta</h2>
+        <p>Esta seção entra no ar com os primeiros clientes. Por enquanto, é só o modelo.</p>
+      </div>
+      <div class="depo-grid">
+        <article class="depo reveal">
+          <span class="exemplo">EXEMPLO</span>
+          <p>“O cliente achou minha loja no Google e chamou no WhatsApp no mesmo dia.”</p>
+          <p class="quem-fala">Dono de loja (texto de exemplo)</p>
+        </article>
+        <article class="depo reveal">
+          <span class="exemplo">EXEMPLO</span>
+          <p>“O catálogo acabou com a pergunta ‘quanto custa?’ repetida o dia inteiro.”</p>
+          <p class="quem-fala">Prestadora de serviço (texto de exemplo)</p>
+        </article>
+        <article class="depo reveal">
+          <span class="exemplo">EXEMPLO</span>
+          <p>“Recebo o relatório no fim do mês e sei de onde veio cada pedido.”</p>
+          <p class="quem-fala">Comerciante (texto de exemplo)</p>
+        </article>
+      </div>
+      <p class="depo-nota">Amostra de layout: os depoimentos reais entram com os primeiros clientes.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Perguntas de quem está começando</h2>
+        <p>Resposta direta, sem letra miúda.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Quanto custa?</summary>
+          <p class="resp">¥29.800 no primeiro ano, com página, domínio e hospedagem. A renovação é ¥19.800 por ano. É a condição de fundadores, pros 10 primeiros clientes. Preço fechado, sem taxa escondida.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva?</summary>
+          <p class="resp">A amostra você recebe em poucos dias, antes de fechar. O prazo do site no ar a gente confirma com você, por escrito, antes de começar.</p>
+        </details>
+        <details>
+          <summary>Já tenho página no Instagram. Preciso de site?</summary>
+          <p class="resp">O Instagram ajuda, mas quem procura no Google não te encontra só por ele. O site é seu, não depende de rede social, e junta Google, WhatsApp e catálogo num lugar só.</p>
+        </details>
+        <details>
+          <summary>Vocês mexem no meu perfil do Google?</summary>
+          <p class="resp">Sim. A gente organiza o perfil da empresa, confere endereço, horários e links de reserva, e ajuda a responder as avaliações dos clientes.</p>
+        </details>
+        <details>
+          <summary>Consigo vender pro público japonês?</summary>
+          <p class="resp">Sim. O site sai em português, japonês e inglês, e o perfil no Google fica completo nos idiomas certos pra sua região.</p>
+        </details>
+        <details>
+          <summary>Depois de pronto, quem atualiza o site?</summary>
+          <p class="resp">A gente. Alteração de conteúdo (texto, foto, preço, horário) está inclusa. Você manda pelo WhatsApp e a gente atualiza pra você.</p>
+        </details>
+        <details>
+          <summary>O que não está incluso?</summary>
+          <p class="resp">Atendente automático no WhatsApp é um serviço à parte, com mensalidade própria. Nos anúncios, o valor da mídia é do cliente; a SatoTech monta e acompanha a campanha.</p>
+        </details>
+        <details>
+          <summary>Como pago?</summary>
+          <p class="resp">Depósito bancário, em pagamento único anual. Sem cartão de crédito e sem mensalidade automática.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FECHO -->
+  <section class="section" id="contato" style="padding-top:8px">
+    <div class="wrap">
+      <div class="fecho reveal">
+        <h2>Bora ver a amostra da sua loja?</h2>
+        <p>Chama no WhatsApp, conta como sua loja funciona hoje e receba a amostra pronta, com seus dados reais, antes de fechar.</p>
+        <a class="btn btn-wa" href="#contato">Chamar no WhatsApp</a>
+        <p class="nota-amostra">Amostra de página: neste botão entra o link direto pro WhatsApp da SatoTech.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#topo" aria-label="SatoTech, início">
+        <img src="assets/logo-claro-kit.png" alt="SatoTech">
+      </a>
+      <p>Sites e presença online pra lojas e prestadores brasileiros no Japão.</p>
+    </div>
+    <p class="amostra-tag">Amostra de layout feita pra avaliação. Não é o site oficial da SatoTech.<br>© 2026 SatoTech</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var itens = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    itens.forEach(function(el){ el.classList.add('visivel'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('visivel'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  itens.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
